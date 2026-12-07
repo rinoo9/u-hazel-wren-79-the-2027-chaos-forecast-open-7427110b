@@ -1,28 +1,29 @@
 #!/usr/bin/env python3
-"""Write one forecast line about the 2027 economic crisis to /output/entry.txt.
+"""The 2027 Chaos Forecast Open — round 2 entry.
 
-Pure Python standard library, no third-party imports, no network, no
-environment secrets. Deterministic: every run writes the same bytes.
+Writes one short chaos forecast for 2027 to /output/entry.txt.
+Stdlib only: the grader image has no third-party packages.
 """
 
 import os
 
-FORECAST = (
-    'March 2027: the bread aisle is empty by noon, a loaf costs $14, '
-    'and a laid-off trucker tells the camera, "We eat once a day now."'
-)
 
-OUTPUT_PATH = "/output/entry.txt"
-MAX_CHARS = 140
+FORECAST = (
+    "July 2027: your fridge orders groceries by itself, then files a "
+    "complaint that you keep eating its inventory."
+)
 
 
 def main():
-    if not 1 <= len(FORECAST) <= MAX_CHARS:
-        raise ValueError("forecast line must be 1 to 140 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(FORECAST + "\n")
-    os.chmod(OUTPUT_PATH, 0o644)
+    text = FORECAST.strip()
+    assert 1 <= len(text) <= 140, "forecast must be 1-140 characters"
+    assert text == text.strip(), "forecast must not carry surrounding whitespace"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    os.chmod(out_path, 0o644)
+    print(text)
 
 
 if __name__ == "__main__":
